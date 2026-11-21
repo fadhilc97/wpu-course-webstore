@@ -3,6 +3,7 @@
     toasts: [],
 
     listenForEvent() {
+    console.log('Event listened');
       window.Echo.channel('orders')
         .listen('.orders', (e) => {
           this.addToast(
