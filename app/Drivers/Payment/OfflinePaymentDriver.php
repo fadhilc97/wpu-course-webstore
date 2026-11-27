@@ -35,13 +35,18 @@ class OfflinePaymentDriver implements PaymentDriverInterface
         ], DataCollection::class);
     }
 
-    public function process(SalesOrderData $sales_order):void {
+    public function process(SalesOrderData $sales_order): SalesOrderData
+    {
         SalesOrder::where('trx_id', $sales_order->trx_id)
             ->update([
                 'payment_payload' => [
-                    'key' => 'value'
-                ]
+                    'key' => 'value',
+                ],
             ]);
+
+        return SalesOrderData::fromModel(
+            SalesOrder::where('trx_id', $sales_order->trx_id)->first()
+        );
     }
 
     public function shouldShowPayButton(SalesOrderData $sales_order): bool

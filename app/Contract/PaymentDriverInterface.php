@@ -13,7 +13,7 @@ interface PaymentDriverInterface
     /** @return DataCollection<PaymentData> */
     public function getMethods(): DataCollection;
 
-    public function process(SalesOrderData $sales_order): void;
+    public function process(SalesOrderData $sales_order): SalesOrderData;
 
     public function shouldShowPayButton(SalesOrderData $sales_order): bool;
 
