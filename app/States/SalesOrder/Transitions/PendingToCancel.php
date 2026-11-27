@@ -7,6 +7,7 @@ namespace App\States\SalesOrder\Transitions;
 use App\Data\SalesOrderData;
 use App\Events\SalesOrderCancelledEvent;
 use App\Models\SalesOrder;
+use App\Services\SalesOrderService;
 use App\States\SalesOrder\Cancel;
 use Spatie\ModelStates\Transition;
 
@@ -22,10 +23,11 @@ class PendingToCancel extends Transition
             'status' => Cancel::class,
         ]);
 
+        $sales_order_data = SalesOrderData::fromModel($this->sales_order);
+        app(SalesOrderService::class)->returnStock($sales_order_data);
+
         event(
-            new SalesOrderCancelledEvent(
-                SalesOrderData::fromModel($this->sales_order)
-            )
+            new SalesOrderCancelledEvent($sales_order_data)
         );
 
         return $this->sales_order;
