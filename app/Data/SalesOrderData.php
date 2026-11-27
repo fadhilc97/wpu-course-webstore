@@ -2,11 +2,11 @@
 
 namespace App\Data;
 
+use App\Models\SalesOrder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Number;
-use App\Models\SalesOrder;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Attributes\Computed;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 
@@ -32,6 +32,7 @@ class SalesOrderData extends Data
         public string $status,
         public CustomerData $customer,
         public string $address_line,
+        public ?string $status_label,
 
         public RegionData $origin,
         public RegionData $destination,
@@ -57,7 +58,8 @@ class SalesOrderData extends Data
         $this->due_date_at_formatted = $due_date_at->translatedFormat('d F Y, H:i');
     }
 
-    public static function fromModel(SalesOrder $sales_order): self {
+    public static function fromModel(SalesOrder $sales_order): self
+    {
 
         return new self(
             trx_id: $sales_order->trx_id,
@@ -106,6 +108,7 @@ class SalesOrderData extends Data
             total: $sales_order->total,
             due_date_at: Carbon::parse($sales_order->due_date_at),
             created_at: $sales_order->created_at,
+            status_label: $sales_order->status->label()
         );
     }
 }
