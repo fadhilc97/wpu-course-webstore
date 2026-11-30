@@ -1,4 +1,4 @@
-f<?php
+<?php
 
 use App\Jobs\MootaPaymentJob;
 
