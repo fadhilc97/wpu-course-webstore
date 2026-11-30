@@ -25,14 +25,7 @@ class MootaPaymentDriver implements PaymentDriverInterface
     public function getMethods(): DataCollection
     {
         return PaymentData::collect([
-            PaymentData::from([
-                'driver' => $this->driver,
-                'method' => 'offline',
-                'label' => '(Moota) Offline',
-                'payload' => [
-                    'account_id' => '42qjy0mDzGE',
-                ],
-            ]),
+            PaymentData::from(config('services.moota.accounts')),
         ], DataCollection::class);
     }
 
